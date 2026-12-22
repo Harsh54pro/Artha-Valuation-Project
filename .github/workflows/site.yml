@@ -26,33 +26,9 @@ jobs:
       - uses: actions/upload-pages-artifact@v5
         if: github.ref == 'refs/heads/main'
         with: {path: site}
-  # Builds the private site's package and knocks on its door. Nothing is published from here.
-  private-site:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
-      - run: docker build -q -f deploy/Dockerfile -t artha .
-      - name: It refuses to start without a password
-        run: if docker run --rm -e ARTHA_SITE=artha.example.com artha; then exit 1; fi
-      - name: It starts, keeps strangers out and lets the password in
-        run: |
-          WORD="made up for this check $RANDOM"
-          docker volume create kept
-          docker run -d --name site -p 8080:8080 -m 1g -v kept:/data -e PORT=8080 -e ARTHA_SITE=artha.example.com -e ARTHA_PASSWORD="$WORD" artha
-          for i in $(seq 30); do curl -sf localhost:8080/health && break; sleep 1; done
-          ask() { curl -s -o /dev/null -w '%{http_code}' -H 'Host: artha.example.com' -H 'Origin: https://artha.example.com' "$@"; }
-          test "$(ask localhost:8080/company)" = 303
-          test "$(ask localhost:8080/company/data?symbol=ITC)" = 401
-          test "$(ask --data-urlencode 'password=wrong' localhost:8080/login)" = 401
-          test "$(ask --data-urlencode "password=$WORD" localhost:8080/login)" = 303
-          test "$(docker exec site stat -c %U /data/login.key)" = artha
-          test "$(docker exec site sh -c 'grep Uid /proc/1/status | cut -f2')" != 0
-          docker exec site ls /app
-      - if: failure()
-        run: docker logs site
   publish:
     if: github.ref == 'refs/heads/main'
-    needs: [test, private-site]
+    needs: test
     runs-on: ubuntu-latest
     permissions: {pages: write, id-token: write}
     environment:

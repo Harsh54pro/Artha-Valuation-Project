@@ -11,7 +11,7 @@ from math import log
 from threading import Lock, Thread
 from pathlib import Path
 from tempfile import TemporaryDirectory
-import csv, io, json, re, sys, time
+import csv, io, json, os, re, sys, time
 import pandas as pd
 import requests
 from . import capital
@@ -65,7 +65,7 @@ def fetch(url, **params):
 
 def write(path, data):
     path.parent.mkdir(parents=True, exist_ok=True)
-    tmp = path.with_suffix('.tmp')
+    tmp = path.with_suffix(f'.{os.getpid()}.tmp')  # the site can be open here and shared at once
     tmp.write_text(json.dumps(data, allow_nan=False), encoding='utf8')
     tmp.replace(path)
 

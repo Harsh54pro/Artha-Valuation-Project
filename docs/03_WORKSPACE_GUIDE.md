@@ -354,3 +354,11 @@ The Benchmarks view uses actual, paired fiscal dates for net margin, CFO/revenue
 - Fixed: Excel download failed on the full site after the move into folders, because one import inside serve.py was missed. test_hosted.py now downloads a file through the real server.
 - Measured: 386 MB of memory at most, with two companies and an Excel file. About 10 MB of storage for each company.
 - Cloud machines could collect everything: ITC, INFY and HAVELLS on three GitHub machines, 2026-12-23.
+
+### Session 2026-12-23 · Share from the owner's computer
+
+- Decision: no paid host. `python serve.py --share` serves the site from the owner's computer through Tailscale Funnel while the window is open. The Docker files and Railway steps in the entry above were removed.
+- artha/share.py finds Tailscale, asks for the password, starts the site on 127.0.0.1:8742 and opens the tunnel. artha/hosted.py still holds the login and limits. Steps are in docs/SHARING.md.
+- The password is never saved. login.check keeps a scrambled mark, only to notice a mistyped password at the start.
+- Chosen over Cloudflare quick tunnels (new address every start, for testing only) and ngrok's free plan (a warning page for visitors, 1 GB a month).
+- Not tested yet: a real Tailscale connection. It was not installed on this computer. The tests use a stand-in.

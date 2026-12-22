@@ -181,5 +181,5 @@ def main():
     elif not (CACHE/'audit.json').exists(): snapshot()
     industry.start()  # shared by every company, so it can be ready before the first search
     print(ORIGIN,flush=True)
-    ThreadingHTTPServer(('0.0.0.0',int(os.getenv('PORT','8080'))) if hosted.ON else ('127.0.0.1',8741),Handler).serve_forever()
+    ThreadingHTTPServer(('127.0.0.1',int(os.getenv('PORT','8742')) if hosted.ON else 8741),Handler).serve_forever()
 

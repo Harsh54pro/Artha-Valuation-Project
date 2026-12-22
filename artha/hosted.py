@@ -1,10 +1,7 @@
-"""Settings for running the site on a hosting company's machine, behind a password. On your own computer none of this is used.
-
-It is on when ARTHA_SITE is set. The host's settings page should hold:
-    ARTHA_SITE       the site's address without https://, for example artha-xyz.onrender.com
-    ARTHA_PASSWORD   the password, at least 14 characters. It is never stored or shown
-    ARTHA_DATA       a folder that survives restarts, for example /data
-    PORT             usually set by the host itself"""
+"""The password and limits for a site other people can reach. artha/share.py turns this on by setting ARTHA_SITE. Without it none of this is used.
+    ARTHA_SITE       the site's address without https://
+    ARTHA_PASSWORD   the password. It is never stored or shown
+    PORT             where the site listens on this computer. Only this computer can reach it there, so every visitor comes through the https address"""
 from collections import deque
 from http.cookies import CookieError, SimpleCookie
 from threading import Lock
@@ -14,7 +11,7 @@ import hashlib, hmac, os, re, secrets
 SITE = os.getenv('ARTHA_SITE', '').strip().lower()
 ON = bool(SITE)
 NAME = '__Host-artha'  # browsers accept this name only over https, for this one site
-DAYS, WRONG, WINDOW = 30, 8, 900  # stay logged in this long; this many wrong passwords in this many seconds
+LEAST, DAYS, WRONG, WINDOW = 14, 30, 8, 900  # stay logged in this long; this many wrong passwords in this many seconds
 FRESH, AGAIN, DAILY = 12*3600, 900, 60  # reuse a collection this young; after Refresh, this young; collections in a day
 guard, wrong, started = Lock(), deque(), deque()
 key = b''
@@ -27,8 +24,8 @@ def prepare(folder):
     """Check the settings and make the key that signs logins. The site must not start open to everyone."""
     global key
     password = os.getenv('ARTHA_PASSWORD', '').strip()
-    if not re.fullmatch(r'[a-z0-9]([a-z0-9.-]*[a-z0-9])?(:\d{1,5})?', SITE): raise SettingsError('ARTHA_SITE must be the address alone, for example artha-xyz.onrender.com, without https:// or a slash.')
-    if len(password) < 14: raise SettingsError('ARTHA_PASSWORD must be set and have at least 14 characters.')
+    if not re.fullmatch(r'[a-z0-9]([a-z0-9.-]*[a-z0-9])?(:\d{1,5})?', SITE): raise SettingsError('ARTHA_SITE must be the address alone, for example artha.tail1234.ts.net, without https:// or a slash.')
+    if len(password) < LEAST: raise SettingsError(f'ARTHA_PASSWORD must be set and have at least {LEAST} characters.')
     store = folder/'login.key'
     if not store.exists():
         store.write_bytes(secrets.token_bytes(32))
@@ -36,6 +33,14 @@ def prepare(folder):
         except OSError: pass
     # The password is part of the key, so changing it logs everyone out.
     key = hashlib.scrypt(password.encode(), salt=store.read_bytes(), n=2**14, r=8, p=1, dklen=32)
+
+
+def mark(): return hmac.new(key, b'artha check', hashlib.sha256).digest()
+def remember(folder): (folder/'login.check').write_bytes(mark())
+def same(folder):
+    """Whether this is the password used last time. Only a scrambled mark is kept, not the password."""
+    f = folder/'login.check'
+    return f.exists() and hmac.compare_digest(f.read_bytes(), mark())
 
 
 def sign(until): return hmac.new(key, f'artha {until}'.encode(), hashlib.sha256).hexdigest()
@@ -46,8 +51,8 @@ def known(header):
     if not key: return False
     try: held = SimpleCookie(header or '').get(NAME)
     except CookieError: return False
-    until, _, mark = held.value.partition('.') if held else ('', '', '')
-    return bool(re.fullmatch(r'\d{10}', until)) and int(until) > time() and hmac.compare_digest(mark.encode('utf8', 'replace'), sign(until).encode())
+    until, _, seal = held.value.partition('.') if held else ('', '', '')
+    return bool(re.fullmatch(r'\d{10}', until)) and int(until) > time() and hmac.compare_digest(seal.encode('utf8', 'replace'), sign(until).encode())
 
 
 def old(times, span):

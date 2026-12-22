@@ -43,6 +43,10 @@ On Mac or Linux, use `source .venv/bin/activate` for the fourth line.
 
 Open <http://127.0.0.1:8741/company> and search for a company. The first one waits a few minutes for industry averages, which are downloaded once. The first page, at `/`, is an older study of one company, and most of its tabs need saved data that is not published.
 
+## Share it with people you know
+
+`python serve.py --share` lets a few people use the full version from your computer while it is on, behind a password. It is free and they install nothing. [How to set it up](docs/SHARING.md).
+
 ## How far to trust it
 
 I tested the discounted cash flow on past dates: 79 large companies, valued as of June 2023, 2024 and 2025 using only what was known then. **It did not reliably pick shares that went on to do better**, and it did no better than a plain low price-to-earnings ratio. See [the method and results](docs/06_PAST_TEST.md).
@@ -55,7 +59,6 @@ It is more useful for seeing what a share price assumes than for choosing shares
 |---|---|
 | [`artha`](artha) | Python: collects the data, prepares the inputs and builds the Excel model |
 | [`web`](web) | The pages, and the valuation models in JavaScript |
-| [`deploy`](deploy) | [How to run it as a private site](deploy/README.md), behind a password |
 | [`demo`](demo) | The invented companies, and the script that builds the live demo |
 | [`tests`](tests) | Tests for all of it. They run on every change |
 | [`data`](data) | Figures typed in from published reports by Persistent Systems and Coforge |
