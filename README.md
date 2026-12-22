@@ -2,6 +2,8 @@
 
 **[Try the live demo →](https://harsh54pro.github.io/Artha-Valuation-Project/)** &nbsp; Nothing to install.
 
+**[Learn how it works in the wiki →](https://github.com/Harsh54pro/Artha-Valuation-Project/wiki)** &nbsp; Valuation and corporate finance in plain English, with a [glossary](https://github.com/Harsh54pro/Artha-Valuation-Project/wiki/Glossary).
+
 Artha values a company in four ways and shows where they disagree. Change any assumption and every figure follows. The full version works with any company listed on India's National Stock Exchange.
 
 [![Four valuation methods compared with the share price](docs/summary.png)](https://harsh54pro.github.io/Artha-Valuation-Project/)
