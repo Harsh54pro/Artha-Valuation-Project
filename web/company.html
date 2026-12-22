@@ -69,7 +69,7 @@ td a:focus-visible,td button:focus-visible,th button:focus-visible{outline-offse
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 /* Company workspace */
-.bar .nav{margin-left:auto}.finder{position:relative;flex:1;max-width:505px;margin-left:16px;z-index:12}
+.bar a.nav{margin-left:auto}.finder{position:relative;flex:1;max-width:505px;margin-left:16px;z-index:12}
 .finder input{width:100%;background:#f8fbfc;border-color:transparent;color:var(--ink);padding:9px 14px 9px 41px}
 .finder:before,.finder:after{position:absolute;content:"";pointer-events:none}
 .finder:before{top:12px;left:16px;width:13px;height:13px;border:1.8px solid #466275;border-radius:50%}
@@ -137,7 +137,7 @@ main svg{display:block;width:100%;height:auto}
 @media(max-width:570px){
  .bar{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 13px;padding:9px 0}
  .finder{margin:0;max-width:none;grid-column:1/-1;grid-row:2}
- .finder input{font-size:14px}.bar .nav{grid-row:1;grid-column:2}
+ .finder input{font-size:14px}.bar a.nav{grid-row:1;grid-column:2}
  .top>div:nth-child(2){display:flex;align-items:center;gap:10px;flex-wrap:wrap}
  .top>div:last-child:not(:first-child){margin:0;display:flex;align-items:center;gap:6px;flex-wrap:wrap;text-align:left}
  .top>div:last-child br{display:none}.top>div>small:last-child{margin-top:0}.top button+button{margin-left:0}

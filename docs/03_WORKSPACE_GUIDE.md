@@ -346,19 +346,7 @@ The Benchmarks view uses actual, paired fiscal dates for net margin, CFO/revenue
 - The demo holds only invented companies: electricals, software, cement and a bank. Hosting live data publicly would republish NSE and Yahoo figures, so it was not done.
 - Fixed: cards sliding in could widen the page for a moment on a phone.
 
-### Session 2026-12-23 · Ready to run as a private site
+### Session 2026-12-23 · Local only, and the Excel fix
 
-- artha/hosted.py adds a password-protected mode for a hosting company, on only when ARTHA_SITE is set. On the owner's computer nothing changes. Steps are in deploy/README.md.
-- Hosted: every page but the login needs a signed cookie, eight wrong passwords in 15 minutes stop further tries, and only the company page is reachable. The older study, its import tools and .local are not. It will not start without a password of 14 characters or more.
-- Hosted: a collection under 12 hours old is used again (15 minutes after Refresh data), and at most 60 companies are collected in a day.
-- Fixed: Excel download failed on the full site after the move into folders, because one import inside serve.py was missed. test_hosted.py now downloads a file through the real server.
-- Measured: 386 MB of memory at most, with two companies and an Excel file. About 10 MB of storage for each company.
-- Cloud machines could collect everything: ITC, INFY and HAVELLS on three GitHub machines, 2026-12-23.
-
-### Session 2026-12-23 · Share from the owner's computer
-
-- Decision: no paid host. `python serve.py --share` serves the site from the owner's computer through Tailscale Funnel while the window is open. The Docker files and Railway steps in the entry above were removed.
-- artha/share.py finds Tailscale, asks for the password, starts the site on 127.0.0.1:8742 and opens the tunnel. artha/hosted.py still holds the login and limits. Steps are in docs/SHARING.md.
-- The password is never saved. login.check keeps a scrambled mark, only to notice a mistyped password at the start.
-- Chosen over Cloudflare quick tunnels (new address every start, for testing only) and ngrok's free plan (a warning page for visitors, 1 GB a month).
-- Not tested yet: a real Tailscale connection. It was not installed on this computer. The tests use a stand-in.
+- Decision: the full site runs only on the reader's own computer, from a copy of the repository. A paid host and sharing from the owner's computer were both built, then removed at the owner's request. They are in the git history (1e9d3c7 and 0c773e0).
+- Fixed: Excel download failed on the full site after the move into folders, because one import inside serve.py was missed. tests/test_serve.py now downloads a file through the real server.
