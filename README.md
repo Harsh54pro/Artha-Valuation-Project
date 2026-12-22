@@ -21,8 +21,8 @@ I am building it alongside my CFA studies. **It is a learning project, not inves
 You need Python 3.13. Node.js is only needed for the tests.
 
 ```
-git clone <this repository's address>
-cd <the new folder>
+git clone https://github.com/Harsh54pro/Artha-Valuation-Project.git
+cd Artha-Valuation-Project
 python -m venv .venv
 .venv\Scripts\activate
 python -m pip install -r requirements.txt
