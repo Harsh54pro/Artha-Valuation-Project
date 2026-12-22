@@ -1,0 +1,149 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Artha · Data explorer</title>
+<style>
+
+*{box-sizing:border-box}body{margin:0;background:#f4f6f6;color:#172b32;font:14px/1.5 "Segoe UI",sans-serif;--teal:#007869;--line:#dde5e6;--muted:#596e77}
+header{background:#102c33;color:white}main,.bar{width:min(1260px,93%);margin:auto}.bar,.row,nav,.tools,footer,.brand{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.bar{height:64px}.brand{font-size:23px;font-weight:650;letter-spacing:-1px;gap:9px}.tag{font:600 11px monospace;letter-spacing:1.3px;color:#9fe1d1}.right{margin-left:auto}.bar small{color:#d1e0e3}.row{padding:32px 0 24px}h1,h2,p{margin:0}h1{font-size:32px;letter-spacing:-1.3px}h2{font-size:18px;letter-spacing:-.4px}p,small,footer{color:var(--muted)}button,input,select{font:inherit;border-radius:7px;border:1px solid #d2dcdf;padding:8px 13px;background:white;color:inherit;max-width:100%}button,select{cursor:pointer}button:hover{background:#ebf4f3}button:disabled{opacity:.5;cursor:default}#run{background:var(--teal);color:white;border:none;font-weight:600;padding:11px 17px}#run:hover{background:#005d53}
+#stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}article,section{background:white;border:1px solid var(--line);border-radius:12px;overflow:hidden}article{padding:16px 21px;color:var(--muted);font-size:13px}strong{display:block;font-size:29px;letter-spacing:-1px;color:#16343c;font-variant-numeric:tabular-nums}article:last-child strong{color:var(--teal)}nav{margin:22px 0 16px;gap:20px;border-bottom:1px solid #d4dfe0}nav button{padding:11px 2px;border:none;background:none;border-radius:0;font-weight:600;color:var(--muted);border-bottom:3px solid transparent}nav .on{color:var(--teal);border-color:var(--teal)}
+.tools{padding:20px;gap:10px}.tools p{font-size:13px;margin-top:3px}input{width:185px}#scroll{overflow:auto;max-height:60vh}table{width:100%;border-spacing:0;white-space:nowrap;font-size:13px;font-variant-numeric:tabular-nums}td,th{padding:13px 17px;text-align:left;border-top:1px solid #e6ebec}th{background:#f6f9f9;color:#476069;position:sticky;top:0;z-index:2;font-size:12px}td:first-child{font-weight:600;position:sticky;left:0;background:white}th:first-child{left:0;z-index:3}tr:hover td{background:#f2faf8}.num{text-align:right}.em td{background:#eff8f5;color:#006c5f;font-weight:600}a{color:var(--teal);text-underline-offset:3px}.pill{font-size:12px;color:#365e92;background:#edf3fc;border-radius:6px;padding:4px 8px;font-weight:600}.Failed{color:#9d392d;background:#ffede8}.Skipped,.Review,.Paid{color:#885509;background:#fff4d9}.Loaded,.Adapter,.Within{color:#006956;background:#def5ec}footer{padding:12px 18px;border-top:1px solid var(--line);font-size:13px}footer button{padding:4px 10px}#note{padding:15px 2px 30px;font-size:13px}.wrap{white-space:normal;min-width:300px;max-width:500px}#error{color:#973524}
+@media(max-width:780px){#stats{grid-template-columns:1fr 1fr;gap:8px}article{padding:12px}.tools .right{margin:0}.tools>div{width:100%}.row{padding:18px 0}.row .right{margin:0}nav{gap:9px;font-size:13px;margin:14px 0}h1{font-size:25px}.bar small{display:none}td,th{padding:11px}.tools{padding:14px}td:first-child{max-width:158px;white-space:normal;overflow-wrap:anywhere}}
+
+/* Shared research workspace */
+:root{
+ --accent:#006c62;--teal:var(--accent);--deep:#00574f;--soft:#e4f4ef;--ink:#142d3c;
+ --muted:#506475;--line:#dce4e8;--gridline:#e6ecf0;--paper:#fff;--canvas:#f3f6f8;
+ --rail:#102936;--warn:#73480a;--caution:#fff6e2;--negative:#a12839;
+ --s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:20px;--s6:24px;
+ --text:14px;--data:13px;--caption:12px;--heading:18px;--radius:12px;--control:7px;
+ --shadow:0 1px 2px #19354308,0 4px 14px #19354304;--edge:clamp(14px,1.5vw,22px)
+}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--canvas);color:var(--ink);font:var(--text)/1.5 "Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;font-variant-numeric:lining-nums tabular-nums;--accent:#006c62;--muted:#506475;--line:#dce4e8;--teal:var(--accent)}
+main,.bar{width:min(1392px,calc(100% - clamp(28px,6vw,96px)));margin-inline:auto;min-width:0}
+h1,h2,h3,p{margin:0}h1,h2,h3{line-height:1.23;font-weight:650;text-wrap:pretty}
+h1{font-size:clamp(23px,2vw,30px);letter-spacing:-.035em}h2{font-size:var(--heading);letter-spacing:-.025em}h3{font-size:15px}
+p,small,.muted,footer{color:var(--muted);font-size:var(--data)}p,small,a,h1,h2,h3,label,.notice{overflow-wrap:anywhere}
+a{color:var(--accent);text-decoration:none;text-underline-offset:3px}a:hover{text-decoration:underline;color:var(--deep)}
+header{background:var(--rail);color:white}
+.bar{display:flex;align-items:center;flex-wrap:wrap;min-height:64px;height:auto;padding:11px 0;gap:var(--s5)}
+.bar>*{min-width:0}.bar .brand{display:inline-flex;align-items:center;gap:9px;font-size:23px;letter-spacing:-.9px;font-weight:680;color:white;line-height:1.3;text-decoration:none}
+.brand svg{width:27px;height:28px;flex:none}.bar a:not(.brand){color:#e5f3f4;font-size:13px;font-weight:550}
+.bar a:hover{color:white}.bar small,.bar .tag{display:inline;color:#bed4da;font-size:12px}
+button,input,select,textarea,.filebtn{max-width:100%;min-width:0;font:inherit;font-variant-numeric:tabular-nums;color:var(--ink);background:#fff;border:1px solid #afbec6;border-radius:var(--control);padding:8px 12px;line-height:1.4;transition:background-color .12s,border-color .12s,box-shadow .12s,color .12s}
+button,select,.filebtn{font-size:var(--data);font-weight:600;cursor:pointer}
+input::placeholder,textarea::placeholder{color:#586c7b;opacity:1}
+button:hover:not(:disabled),select:hover:not(:disabled),.filebtn:hover{background:#eef7f5;color:var(--deep);border-color:#68988f}
+input:hover:not(:disabled),textarea:hover{border-color:#749b99}
+button.primary,#run,.choices button.on{background:var(--accent);color:white;border:1px solid var(--accent);box-shadow:0 1px 2px #113b3514}
+button.primary:hover:not(:disabled),#run:hover:not(:disabled),.choices button.on:hover{background:var(--deep);border-color:var(--deep);color:white}
+button:disabled,input:disabled,select:disabled,#run:disabled{opacity:1;cursor:not-allowed;color:#556675;border-color:#cfd9df;background:#e7edf1;box-shadow:none}
+:focus-visible{outline:3px solid #007668;outline-offset:2px;box-shadow:0 0 0 2px white}
+header :focus-visible{outline-color:#72e1ca;box-shadow:0 0 0 2px #102936}
+:where(input,select,textarea):focus{border-color:var(--accent)}
+input[type=checkbox]{width:17px;height:17px;padding:0;margin:0 5px 0 0;vertical-align:-3px;accent-color:var(--accent);cursor:pointer}
+nav{display:flex;align-items:center;flex-wrap:wrap;overflow:visible;gap:3px;margin:0 0 var(--s5);padding:5px;background:white;border:1px solid var(--line);box-shadow:var(--shadow);border-radius:var(--radius);white-space:normal}
+nav button{flex:1 0 auto;white-space:nowrap;font-size:13px;letter-spacing:-.01em;border:0;border-radius:7px;background:transparent;color:#41586a;padding:9px 8px;line-height:1.35;font-weight:580}
+nav button.on,nav button.on:hover:not(:disabled){color:white;background:var(--accent);box-shadow:0 1px 3px #072d291a}
+nav button:focus-visible{outline-offset:0;box-shadow:inset 0 0 0 2px white}
+article,section{background:white;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);min-width:0;overflow:clip}
+article{margin-bottom:var(--s4)}.title,.tools,.toolbar,.choices{display:flex;align-items:center;flex-wrap:wrap;gap:var(--s2);min-width:0}
+.title{padding:17px var(--edge);justify-content:space-between;column-gap:var(--s4)}.title>*{min-width:0;max-width:100%}.title p,.tools p{margin-top:4px}
+.title a{font-size:13px;font-weight:550}.pad{padding:6px var(--edge) 18px}.pad:first-child{padding-top:17px}.pad p+p{margin-top:8px}
+.notice{background:var(--caution);color:var(--warn);padding:12px 16px;border:1px solid #ead7ad;border-left:3px solid #bc8927;border-radius:8px;margin-bottom:16px;font-size:13px;line-height:1.6}
+.notice p,.notice small{color:inherit}
+.scroll,#scroll{overflow:auto;max-width:100%;min-width:0;scrollbar-color:#9db1b9 #eef3f5;scrollbar-width:thin;isolation:isolate;scroll-padding:55px 12px 10px 230px}
+table{border-spacing:0;border-collapse:separate;width:100%;font-size:var(--data);font-variant-numeric:tabular-nums;line-height:1.45}
+th,td{padding:9px 15px;border:0;border-top:1px solid var(--gridline);white-space:nowrap}
+thead th,th{position:sticky;top:0;z-index:3;background:#eaf0f4;color:#314b5e;font-weight:650;font-size:12.5px;box-shadow:inset 0 -1px #cdd9e0;border-top-color:#dbe4ea}
+th small{color:#485f70;font-size:12px;font-weight:500}
+tr{--cell:#fff}tbody tr:nth-child(even){--cell:#fafcfd}
+tbody td,tbody td:first-child{background:var(--cell)}
+td:first-child,th:first-child{position:sticky;left:0;text-align:left;z-index:2;box-shadow:inset -1px 0 var(--gridline);white-space:normal;overflow-wrap:anywhere}
+td:first-child{font-weight:500}thead th:first-child{z-index:5;background:#eaf0f4;box-shadow:inset -1px 0 #dbe4ea,inset 0 -1px #cdd9e0}
+tbody :is(tr.total,tr.em,tr.median) td,.nse .total td{background:#e7f3ef;color:#104e48;font-weight:680;border-top:1px solid #b8d6ce}
+tbody :is(tr.head,tr.heading) td,.nse .heading td{background:#eef2f6;color:#314b5e;font-weight:650;border-top-color:#d3dee5}
+tbody tr.flag td,.nse .nseflag{background:var(--caution);color:var(--warn)}
+tbody tr:hover td,tbody tr:focus-within td{box-shadow:inset 0 0 0 200px #006c620b}
+tbody tr:is(:hover,:focus-within) td:first-child{box-shadow:inset 3px 0 var(--accent),inset 0 0 0 200px #006c620c}
+td a:focus-visible,td button:focus-visible,th button:focus-visible{outline-offset:0}
+.neg,.Negative,#error{color:var(--negative)}.pos,.Positive{color:var(--deep)}
+.filebtn input,#hits:empty{display:none}
+@media(max-width:800px){
+ :root{--edge:14px;--heading:17px}main,.bar{width:calc(100% - 24px)}.bar{gap:10px 14px;min-height:56px}.bar .brand{font-size:21px}
+ nav{gap:3px;padding:4px;margin-bottom:14px}nav button{padding:8px 7px;font-size:12.5px}
+ .title{padding:14px var(--edge)}.scroll,#scroll{scroll-padding-left:142px}
+ th,td{padding:9px 10px}table :is(th,td):first-child{min-width:112px;max-width:clamp(118px,35vw,180px)}
+ .tools,.choices{gap:7px}.notice{padding:10px 12px}article{margin-bottom:12px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+.bar .tag{color:#b3e4db;letter-spacing:.07em}.bar .right{margin-left:auto}.row{padding:23px 0 20px}.row p{margin-top:5px}
+#stats{gap:12px}#stats article{margin:0;padding:15px var(--edge);color:var(--muted)}#stats strong{font-size:28px;color:var(--ink);letter-spacing:-.035em}#stats article:last-child strong{color:var(--accent)}
+nav{margin-top:18px}.tools{padding:16px var(--edge)}.tools select{font-weight:550}.tools input{cursor:text}
+td,th{text-align:left}th.num,td.num{text-align:right}td:first-child{max-width:260px}table :is(th,td):first-child{min-width:min(180px,32vw)}.wrap{min-width:240px}
+#scroll{max-height:65vh}.pill{display:inline-block;padding:3px 9px}.Review,.Paid,.Skipped{color:var(--warn)}footer button{padding:6px 12px}#count{color:var(--muted)}
+@media(max-width:780px){.bar{gap:10px}.bar .tag{font-size:10px}.row{gap:10px;padding:16px 0}#stats{gap:8px}#stats article{padding:12px}#stats strong{font-size:23px}nav{margin:12px 0}.tools>*{min-width:0}.tools select,.tools input{width:100%}footer{padding:10px;gap:6px}footer button{padding:6px 9px}.wrap{min-width:200px}.bar a:not(.brand){font-size:12px}}
+</style>
+<link rel="stylesheet" href="/motion.css">
+<header><div class="bar"><div class="brand"><svg width="28" height="30" viewBox="0 0 28 30" aria-hidden="true"><path fill="#65dbbd" d="M0 27 12 3h5L5 27zm9 0 9-18 3 6-6 12zm10 0 4-8 4 8z"/></svg>Artha</div><a href="/" style="color:white">Equity research</a><span class="right tag">●　LOCAL ONLY</span></div></header>
+<main><div class="row"><div><h1>Financial data explorer</h1><p>Persistent Systems Ltd.　·　NSE　·　PERSISTENT.NS</p></div><button id="run" class="right">↻　Run live checks</button></div>
+<p id="error" role="alert"></p><div id="stats"></div><nav></nav>
+<section><div class="tools"><div><h2 id="title">Reading audit…</h2><p id="sub"></p></div><select id="view" aria-label="Statement source" class="right"><option>Audited annual</option><option>Quarterly releases</option><option>Annual release</option></select><select id="filter" class="right" aria-label="Filter or unit"></select><input id="search" type="search" aria-label="Search table" placeholder="Search table…"></div>
+<div id="scroll"><table></table></div><footer><span id="count"></span><button class="right" id="prev">Previous</button><button id="next">Next</button></footer></section><p id="note"></p></main>
+<script>
+const $=s=>document.querySelector(s),esc=x=>String(x??'—').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+let a,page=0,tab=0,filings,years
+const tabs=['Statements','Provider checks','Data rows','Reconciliation','Source catalogue']
+const titles=['Consolidated income statement','Retrieval results','Observation-level data','Annual figures vs audited filings','01_DATA_SOURCES.md']
+const subs=['Manual transcription · March year-end · Select a year to open the PDF','Each request is checked separately. Missing counts refer to raw values.','Unmapped units retain the original number. Normalized values stay blank.','INR · Absolute difference up to ₹55,000 allows for rounding. Confirm reporting basis separately.','One entry per link plus Persistent IR. Adapter means implemented, not verified.']
+const filters=['','status','dataset','result','route']
+function setup(){
+ page=0;$('#search').value=''
+ $('nav').innerHTML=tabs.map((v,i)=>'<button class="'+(tab===i?'on':'')+'" onclick="tab='+i+';setup()">'+v+'</button>').join('')
+ $('#title').textContent=titles[tab];$('#sub').textContent=subs[tab]
+ $('#view').hidden=!!tab;$('#filter').className=tab?'right':''
+ if(!tab){
+ const i=$('#view').selectedIndex
+ filings=a.data.filter(r=>r.dataset===['Audited income','Release quarterly','Release annual'][i])
+ years=[...new Set(filings.map(r=>r.period_end))].sort().reverse()
+ if(i){$('#title').textContent='Consolidated highlights';$('#sub').textContent='Web snapshot. Open a period for the issuer release. A dash means absent.'}
+ }
+ let opts=tab?['All',...new Set([null,a.log,a.data,a.checks,a.sources][tab].map(r=>r[filters[tab]]))]:['₹ crore','₹ million','₹ rupees']
+ $('#filter').replaceChildren(...opts.map(s=>new Option(s,s)));draw()
+}
+function draw(){
+ let f=$('#filter').value,q=$('#search').value.toLowerCase(),scale=[1e7,1e6,1][$('#filter').selectedIndex]
+ let rows=[null,a.log,a.data,a.checks,a.sources][tab],cols
+ if(!tab){
+ cols=['Line item',...years]
+ rows=[...new Set(filings.map(x=>x.metric))].map(k=>Object.fromEntries(cols.map((c,i)=>[c,i?filings.find(x=>x.metric===k&&x.period_end===c)?.value:k])))
+ }else cols=[[],['provider','dataset','frequency','status','detail','rows','fields','periods','first','last','missing','unmapped'],['metric','period_end','raw_value','unit','value','provider','dataset','period_type','basis','source','symbol','isin','period_start','original_label','currency','release_date','retrieved','method','notes','timestamp','timezone','vintage'],['metric','period_end','provider','dataset','value','value_filing','delta_INR','result','basis'],['source_id','route','purpose','url','access','section','terms','public_display','export']][tab]
+ rows=rows.filter(r=>(!tab||f==='All'||r[filters[tab]]===f)&&(!q||Object.values(r).join(' ').toLowerCase().includes(q)))
+ let start=page*40
+ function cell(k,v){
+ if(v==null)return '—'
+ if(typeof v==='number')return (tab?v:v/scale).toLocaleString('en-IN',{minimumFractionDigits:tab?0:2,maximumFractionDigits:tab?8:3})
+ if(['source','url','terms'].includes(k)&&v.startsWith('https://'))return '<a target="_blank" rel="noreferrer" href="'+esc(v)+'">Open ↗</a>'
+ if(['status','route','result'].includes(k))return '<span class="pill '+esc(v)+'">'+esc(v)+'</span>'
+ if(v==='Net profit for the year'&&((!tab&&document.getElementById("view").selectedIndex===1)||(tab===2&&k==='metric')))return 'Net profit (PAT)'
+ return esc(v)
+ }
+ $('table').innerHTML='<thead><tr>'+cols.map((c,i)=>!tab&&i?'<th class="num"><a target="_blank" rel="noreferrer" href="'+esc(filings.find(r=>r.period_end===c).source)+'">'+($("#view").selectedIndex===1?c:"FY "+c.slice(0,4))+' ↗</a></th>':'<th>'+esc(c.replaceAll('_',' '))+'</th>').join('')+'</tr></thead><tbody>'+rows.slice(start,start+40).map(r=>'<tr class="'+(!tab&&r[cols[0]].startsWith('Net profit')?'em':'')+'">'+cols.map(c=>'<td class="'+(typeof r[c]==='number'?'num':['purpose','notes'].includes(c)?'wrap':'')+'">'+cell(c,r[c])+'</td>').join('')+'</tr>').join('')+'</tbody>'
+ $('#scroll').scrollTo(0,0);$('#count').textContent=rows.length?(start+1)+'–'+Math.min(start+40,rows.length)+' of '+rows.length+' rows':'No matching rows'
+ $('#prev').disabled=!page;$('#next').disabled=start+40>=rows.length
+}
+async function load(){
+ let res=await fetch('/audit');if(!res.ok)throw Error()
+ a=await res.json();$('#view').selectedIndex=0;filings=a.data.filter(r=>r.dataset==='Audited income');years=[...new Set(filings.map(r=>r.period_end))].sort().reverse()
+ let n=s=>a.log.filter(r=>r.status===s).length
+ $('#stats').innerHTML=[['Catalogue entries',a.sources.length,'Including reference links'],['Audited figures',filings.length,years.length+' fiscal years · manual'],['Live rows',a.log.reduce((s,r)=>s+(r.status==='Loaded'?r.rows:0),0),n('Failed')+' failed · '+n('Skipped')+' skipped requests'],['Within rounding',a.checks.filter(x=>x.result==='Within rounding').length+' / '+a.checks.length,'Matched annual figures']].map(([l,v,d])=>'<article>'+l+'<strong>'+v+'</strong>'+d+'</article>').join('')
+ $('#note').textContent='Last run '+new Date(a.asof).toLocaleString('en-IN')+'  ·  '+(n('Loaded')?'See Provider checks for coverage.':'No live data returned. See Provider checks for details.')+'  ·  Web snapshots and manual records stay separate.'
+ setup()
+}
+$('#view').onchange=setup;$('#search').oninput=$('#filter').onchange=()=>{page=0;draw()}
+$('#next').onclick=()=>{page++;draw()};$('#prev').onclick=()=>{page--;draw()}
+$('#run').onclick=async e=>{let b=e.currentTarget;b.disabled=true;b.textContent='Checking providers…';$('#error').textContent=''
+ try{let r=await fetch('/refresh',{method:'POST',headers:{'X-Artha':'1'}});if(!r.ok)throw Error();tab=1;await load()}
+ catch{$('#error').textContent='Refresh unavailable. Check the local server or wait for the current run to finish.'}
+ finally{b.disabled=false;b.textContent='↻　Run live checks'}}
+load().catch(()=>$('#error').textContent='Could not read results. Start python serve.py and open http://127.0.0.1:8741/')
+</script><script src="/motion.js"></script></html>

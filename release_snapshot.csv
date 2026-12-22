@@ -1,0 +1,21 @@
+period_end,frequency,metric,million,source
+2025-03-31,Annual,Revenue,119387.2,https://www.persistent.com/media/press-releases/q4-fy26-results/
+2026-03-31,Annual,Revenue,147484.5,https://www.persistent.com/media/press-releases/q4-fy26-results/
+2025-03-31,Annual,EBIT,17512.6,https://www.persistent.com/media/press-releases/q4-fy26-results/
+2026-03-31,Annual,EBIT,23034.7,https://www.persistent.com/media/press-releases/q4-fy26-results/
+2025-03-31,Annual,PBT,18223.1,https://www.persistent.com/media/press-releases/q4-fy26-results/
+2026-03-31,Annual,PBT,24112.1,https://www.persistent.com/media/press-releases/q4-fy26-results/
+2025-03-31,Annual,PAT,14001.6,https://www.persistent.com/media/press-releases/q4-fy26-results/
+2026-03-31,Annual,PAT,18651.2,https://www.persistent.com/media/press-releases/q4-fy26-results/
+2026-03-31,Quarterly,Revenue,40559.4,https://www.persistent.com/media/press-releases/q4-fy26-results/
+2026-03-31,Quarterly,EBIT,6591.6,https://www.persistent.com/media/press-releases/q4-fy26-results/
+2026-03-31,Quarterly,PBT,6739.8,https://www.persistent.com/media/press-releases/q4-fy26-results/
+2026-03-31,Quarterly,PAT,5292.6,https://www.persistent.com/media/press-releases/q4-fy26-results/
+2026-06-30,Quarterly,Revenue,43032.3,https://www.persistent.com/media/press-releases/q1-fy27-results/
+2026-06-30,Quarterly,EBIT,6868.8,https://www.persistent.com/media/press-releases/q1-fy27-results/
+2026-06-30,Quarterly,PBT,6231,https://www.persistent.com/media/press-releases/q1-fy27-results/
+2026-06-30,Quarterly,PAT,4830.4,https://www.persistent.com/media/press-releases/q1-fy27-results/
+2026-09-30,Quarterly,Revenue,46639,https://www.persistent.com/media/press-releases/q2-fy27-results/
+2026-09-30,Quarterly,EBIT,6977.2,https://www.persistent.com/media/press-releases/q2-fy27-results/
+2026-09-30,Quarterly,Operating PAT,4951.5,https://www.persistent.com/media/press-releases/q2-fy27-results/
+2026-09-30,Quarterly,PAT,3515.1,https://www.persistent.com/media/press-releases/q2-fy27-results/

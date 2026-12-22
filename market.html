@@ -1,0 +1,166 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Persistent Systems · Artha</title>
+<style>
+
+*{box-sizing:border-box}body{margin:0;background:#f4f6f9;color:#172b40;font:14px/1.5 "Segoe UI",sans-serif;--muted:#607183;--accent:#006c62;--line:#e1e7ee;font-variant-numeric:tabular-nums}header{background:#102a39;color:white}main,.bar{width:min(1270px,94%);margin:auto}.bar,.row,nav,.toolbar,.choices,.quote,.title{display:flex;align-items:center;gap:14px}.bar{height:60px}.brand{font-size:23px;letter-spacing:-1px;font-weight:650;display:flex;align-items:center;gap:9px}.spacer{flex:1}.bar a{color:#d8edea}.bar small{color:#a7c5ca}a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+h1,h2,h3,p{margin:0}h1{font-size:27px;letter-spacing:-.8px}h2{font-size:18px;letter-spacing:-.3px}h3{font-size:15px}small,p,.muted{color:var(--muted);font-size:13px}button,select,input{font:inherit;color:inherit;background:white;cursor:pointer;border:1px solid var(--line);border-radius:7px;padding:8px 13px;max-width:100%}input{cursor:text}button:hover,select:hover{background:#edf6f4}button:disabled{opacity:.55}#hero{padding:24px 0 18px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px}.ticker{font:600 12px monospace;color:#14685e;letter-spacing:.6px}.quote{gap:10px;flex-wrap:wrap}.quote strong{font-size:34px;letter-spacing:-1px}.neg{color:#ba3d47}.pos{color:#007665}.chip{font-weight:600;font-size:14px;background:#ffeaec;color:#ae3240;padding:4px 9px;border-radius:6px}.stale{font-size:12px;color:#8a5815;background:#fff0ce;border-radius:6px;padding:4px 8px}.heroRight{text-align:right}
+nav,.choices{overflow-x:auto;white-space:nowrap}nav{gap:24px;border-bottom:1px solid #d6dee7;margin-bottom:20px}nav button{border:none;background:none;border-radius:0;padding:12px 1px 11px;font-weight:600;border-bottom:3px solid transparent;color:var(--muted)}nav .on{border-color:var(--accent);color:var(--accent)}.choices{gap:7px;margin-bottom:14px}.choices button{padding:7px 12px;font-size:13px}.choices .on,.primary{background:var(--accent);color:white;border-color:var(--accent)}.primary:hover{background:#095b55}.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:17px;align-items:start}.wide{grid-template-columns:minmax(0,1.8fr) minmax(0,1fr)}article{background:white;border:1px solid var(--line);border-radius:13px;overflow:hidden;min-width:0;margin-bottom:17px}.title{justify-content:space-between;flex-wrap:wrap;padding:17px 20px}.title a{font-size:12px}.title p{margin-top:2px}.scroll{overflow:auto;max-height:610px}table{width:100%;border-spacing:0;font-size:13px;white-space:nowrap;text-align:right}th,td{padding:11px 17px;border-top:1px solid #e8edf2}th{background:#f6f8fa;position:sticky;top:0;z-index:2;color:#576a7b;font-weight:600;font-size:12px}td:first-child,th:first-child{text-align:left;position:sticky;left:0}td:first-child{background:white;font-weight:500;z-index:1}th:first-child{z-index:3}tr:hover td{background:#f3f9f8}.flag td{background:#fff6e5}.pad{padding:18px 20px}.pad p+p{margin-top:10px}.notice{background:#fff7e7;border:1px solid #f1e1bd;padding:12px 15px;border-radius:8px;color:#795119;margin-bottom:16px;font-size:13px}.toolbar{justify-content:space-between;margin-bottom:14px;flex-wrap:wrap}.toolbar p{max-width:750px}footer{padding:10px 0 32px;color:var(--muted);font-size:12px}.chart{padding:0 16px 12px}.chart svg{width:100%;display:block;touch-action:pan-y}.chart text{font:12px "Segoe UI",sans-serif;fill:#687988}.chart input{accent-color:#087e73;width:100%}.chart b{font-size:18px}.chart .row{justify-content:space-between}.scale{position:relative;margin:32px 5px 10px;background:linear-gradient(90deg,#d9e4ef,#119487);height:7px;border-radius:8px}.pin{position:absolute;height:19px;top:-6px;width:3px;background:#123749}.pin span{position:absolute;top:-21px;transform:translateX(-50%);font-weight:600}.apart{display:flex;justify-content:space-between}.key{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:0 20px 17px}.key b{display:block;font-size:19px}.key small{display:block}.live td{max-width:460px;white-space:normal;overflow-wrap:anywhere}.live td:first-child{max-width:190px}.links{display:flex;gap:10px;flex-wrap:wrap}.links a{font-size:12px}
+@media(max-width:830px){.grid,.wide{display:block}.heroRight{text-align:left}.bar small{display:none}nav{gap:17px}.title{padding:14px}td,th{padding:10px 12px}td:first-child{max-width:145px;white-space:normal}.key b{font-size:16px}.bar{gap:9px}h1{font-size:23px}.quote strong{font-size:29px}.row{flex-wrap:wrap}.chart{padding:0 10px 12px}}
+
+.leader{background:#e0f5ef;color:#00685b;font-weight:700}.story{padding:0 20px 18px}.story p,.pad p,.pad a,#assessment p{display:block;margin-top:10px}.signals{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0;align-items:center;font-size:12px}.signals span,.signal{background:#f1f4f7;color:#425a70;border-radius:6px;padding:5px 9px}.Positive{color:#006953;background:#ddf6ec}.Negative{color:#aa3340;background:#ffe7ea}.Mixed{background:#fff0cf;color:#885319}textarea{display:block;margin:14px 0;width:100%;font:inherit;min-height:112px;resize:vertical;padding:12px;border:1px solid #ccd7df;border-radius:7px}
+.research td{white-space:normal;text-align:left;min-width:120px}.research th{text-align:left}.research td:last-child{min-width:225px}.median td{background:#f1f6fa;font-weight:600}.nse td:first-child{white-space:normal}@media(min-width:831px){.nse td:first-child{min-width:260px}}.years th,.years td{padding-left:8px;padding-right:11px}@media(min-width:831px){.nse.years td:first-child{min-width:215px}}.years td:first-child,.years th:first-child{position:sticky;left:0;background:white;z-index:1}.years th:first-child{background:#f7f9fb;z-index:3}.nse .why{white-space:normal;text-align:left;min-width:220px}.nse .nseflag{background:#fff6e0}.nseyear{border:none;background:none;padding:0;font:inherit;font-weight:600;color:var(--accent);text-decoration:underline;cursor:pointer}.nse .heading td{font-weight:600;color:#43586a;background:#fafbfc}.nse .total td{font-weight:650;background:#f1f6fa}.nseform{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.nseform label{font-size:13px;color:#006c62;cursor:pointer}.nseform input[type=url]{flex:1;min-width:230px}.filebtn{border:1px solid var(--line);border-radius:7px;padding:8px 13px}.filebtn input{display:none}.toolbar .choices{margin:0}.title label{color:#006c62;font-size:13px;cursor:pointer}input[type=checkbox]{accent-color:#007665;cursor:pointer}
+/* Shared research workspace */
+:root{
+ --accent:#006c62;--teal:var(--accent);--deep:#00574f;--soft:#e4f4ef;--ink:#142d3c;
+ --muted:#506475;--line:#dce4e8;--gridline:#e6ecf0;--paper:#fff;--canvas:#f3f6f8;
+ --rail:#102936;--warn:#73480a;--caution:#fff6e2;--negative:#a12839;
+ --s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:20px;--s6:24px;
+ --text:14px;--data:13px;--caption:12px;--heading:18px;--radius:12px;--control:7px;
+ --shadow:0 1px 2px #19354308,0 4px 14px #19354304;--edge:clamp(14px,1.5vw,22px)
+}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--canvas);color:var(--ink);font:var(--text)/1.5 "Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;font-variant-numeric:lining-nums tabular-nums;--accent:#006c62;--muted:#506475;--line:#dce4e8;--teal:var(--accent)}
+main,.bar{width:min(1392px,calc(100% - clamp(28px,6vw,96px)));margin-inline:auto;min-width:0}
+h1,h2,h3,p{margin:0}h1,h2,h3{line-height:1.23;font-weight:650;text-wrap:pretty}
+h1{font-size:clamp(23px,2vw,30px);letter-spacing:-.035em}h2{font-size:var(--heading);letter-spacing:-.025em}h3{font-size:15px}
+p,small,.muted,footer{color:var(--muted);font-size:var(--data)}p,small,a,h1,h2,h3,label,.notice{overflow-wrap:anywhere}
+a{color:var(--accent);text-decoration:none;text-underline-offset:3px}a:hover{text-decoration:underline;color:var(--deep)}
+header{background:var(--rail);color:white}
+.bar{display:flex;align-items:center;flex-wrap:wrap;min-height:64px;height:auto;padding:11px 0;gap:var(--s5)}
+.bar>*{min-width:0}.bar .brand{display:inline-flex;align-items:center;gap:9px;font-size:23px;letter-spacing:-.9px;font-weight:680;color:white;line-height:1.3;text-decoration:none}
+.brand svg{width:27px;height:28px;flex:none}.bar a:not(.brand){color:#e5f3f4;font-size:13px;font-weight:550}
+.bar a:hover{color:white}.bar small,.bar .tag{display:inline;color:#bed4da;font-size:12px}
+button,input,select,textarea,.filebtn{max-width:100%;min-width:0;font:inherit;font-variant-numeric:tabular-nums;color:var(--ink);background:#fff;border:1px solid #afbec6;border-radius:var(--control);padding:8px 12px;line-height:1.4;transition:background-color .12s,border-color .12s,box-shadow .12s,color .12s}
+button,select,.filebtn{font-size:var(--data);font-weight:600;cursor:pointer}
+input::placeholder,textarea::placeholder{color:#586c7b;opacity:1}
+button:hover:not(:disabled),select:hover:not(:disabled),.filebtn:hover{background:#eef7f5;color:var(--deep);border-color:#68988f}
+input:hover:not(:disabled),textarea:hover{border-color:#749b99}
+button.primary,#run,.choices button.on{background:var(--accent);color:white;border:1px solid var(--accent);box-shadow:0 1px 2px #113b3514}
+button.primary:hover:not(:disabled),#run:hover:not(:disabled),.choices button.on:hover{background:var(--deep);border-color:var(--deep);color:white}
+button:disabled,input:disabled,select:disabled,#run:disabled{opacity:1;cursor:not-allowed;color:#556675;border-color:#cfd9df;background:#e7edf1;box-shadow:none}
+:focus-visible{outline:3px solid #007668;outline-offset:2px;box-shadow:0 0 0 2px white}
+header :focus-visible{outline-color:#72e1ca;box-shadow:0 0 0 2px #102936}
+:where(input,select,textarea):focus{border-color:var(--accent)}
+input[type=checkbox]{width:17px;height:17px;padding:0;margin:0 5px 0 0;vertical-align:-3px;accent-color:var(--accent);cursor:pointer}
+nav{display:flex;align-items:center;flex-wrap:wrap;overflow:visible;gap:3px;margin:0 0 var(--s5);padding:5px;background:white;border:1px solid var(--line);box-shadow:var(--shadow);border-radius:var(--radius);white-space:normal}
+nav button{flex:1 0 auto;white-space:nowrap;font-size:13px;letter-spacing:-.01em;border:0;border-radius:7px;background:transparent;color:#41586a;padding:9px 8px;line-height:1.35;font-weight:580}
+nav button.on,nav button.on:hover:not(:disabled){color:white;background:var(--accent);box-shadow:0 1px 3px #072d291a}
+nav button:focus-visible{outline-offset:0;box-shadow:inset 0 0 0 2px white}
+article,section{background:white;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);min-width:0;overflow:clip}
+article{margin-bottom:var(--s4)}.title,.tools,.toolbar,.choices{display:flex;align-items:center;flex-wrap:wrap;gap:var(--s2);min-width:0}
+.title{padding:17px var(--edge);justify-content:space-between;column-gap:var(--s4)}.title>*{min-width:0;max-width:100%}.title p,.tools p{margin-top:4px}
+.title a{font-size:13px;font-weight:550}.pad{padding:6px var(--edge) 18px}.pad:first-child{padding-top:17px}.pad p+p{margin-top:8px}
+.notice{background:var(--caution);color:var(--warn);padding:12px 16px;border:1px solid #ead7ad;border-left:3px solid #bc8927;border-radius:8px;margin-bottom:16px;font-size:13px;line-height:1.6}
+.notice p,.notice small{color:inherit}
+.scroll,#scroll{overflow:auto;max-width:100%;min-width:0;scrollbar-color:#9db1b9 #eef3f5;scrollbar-width:thin;isolation:isolate;scroll-padding:55px 12px 10px 230px}
+table{border-spacing:0;border-collapse:separate;width:100%;font-size:var(--data);font-variant-numeric:tabular-nums;line-height:1.45}
+th,td{padding:9px 15px;border:0;border-top:1px solid var(--gridline);white-space:nowrap}
+thead th,th{position:sticky;top:0;z-index:3;background:#eaf0f4;color:#314b5e;font-weight:650;font-size:12.5px;box-shadow:inset 0 -1px #cdd9e0;border-top-color:#dbe4ea}
+th small{color:#485f70;font-size:12px;font-weight:500}
+tr{--cell:#fff}tbody tr:nth-child(even){--cell:#fafcfd}
+tbody td,tbody td:first-child{background:var(--cell)}
+td:first-child,th:first-child{position:sticky;left:0;text-align:left;z-index:2;box-shadow:inset -1px 0 var(--gridline);white-space:normal;overflow-wrap:anywhere}
+td:first-child{font-weight:500}thead th:first-child{z-index:5;background:#eaf0f4;box-shadow:inset -1px 0 #dbe4ea,inset 0 -1px #cdd9e0}
+tbody :is(tr.total,tr.em,tr.median) td,.nse .total td{background:#e7f3ef;color:#104e48;font-weight:680;border-top:1px solid #b8d6ce}
+tbody :is(tr.head,tr.heading) td,.nse .heading td{background:#eef2f6;color:#314b5e;font-weight:650;border-top-color:#d3dee5}
+tbody tr.flag td,.nse .nseflag{background:var(--caution);color:var(--warn)}
+tbody tr:hover td,tbody tr:focus-within td{box-shadow:inset 0 0 0 200px #006c620b}
+tbody tr:is(:hover,:focus-within) td:first-child{box-shadow:inset 3px 0 var(--accent),inset 0 0 0 200px #006c620c}
+td a:focus-visible,td button:focus-visible,th button:focus-visible{outline-offset:0}
+.neg,.Negative,#error{color:var(--negative)}.pos,.Positive{color:var(--deep)}
+.filebtn input,#hits:empty{display:none}
+@media(max-width:800px){
+ :root{--edge:14px;--heading:17px}main,.bar{width:calc(100% - 24px)}.bar{gap:10px 14px;min-height:56px}.bar .brand{font-size:21px}
+ nav{gap:3px;padding:4px;margin-bottom:14px}nav button{padding:8px 7px;font-size:12.5px}
+ .title{padding:14px var(--edge)}.scroll,#scroll{scroll-padding-left:142px}
+ th,td{padding:9px 10px}table :is(th,td):first-child{min-width:112px;max-width:clamp(118px,35vw,180px)}
+ .tools,.choices{gap:7px}.notice{padding:10px 12px}article{margin-bottom:12px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+.bar small{display:block}.bar .spacer{flex:1}.bar a{font-size:13px}#hero{padding:22px 0 20px;gap:12px}.ticker{font:650 12px/1.6 "Segoe UI",sans-serif;letter-spacing:.06em;color:var(--accent)}
+#hero h1{margin-top:4px}.quote strong{font-weight:650;font-size:30px}.chip{color:var(--negative)}.stale{color:var(--warn)}.heroRight p{margin-top:6px}
+.choices{overflow:visible;white-space:normal;margin-bottom:14px}.toolbar{margin-bottom:14px}.toolbar .choices{margin:0}
+.grid{gap:16px}.grid>div{min-width:0}.key b{font-size:18px;letter-spacing:-.02em}.pin span{color:var(--ink)}
+.scroll{max-height:72vh}td,th{text-align:right}.research td,.research th{text-align:left}
+.chart text{fill:#465d70}.chart .row{flex-wrap:wrap}.chart input[type=range]{padding:0;cursor:pointer}
+.bar a{font-weight:550}.leader{color:#065b50;background:var(--soft)!important}
+.story,.signals,.pad,.toolbar{overflow-wrap:anywhere}.pad p:first-child{margin-top:0}.nseform input[type=url]{min-width:min(230px,100%)}
+.filebtn{color:var(--accent)}.nseyear{border:0;background:none;padding:2px;color:var(--accent)}
+@media(max-width:830px){.bar small{display:block}.bar{gap:10px}.heroRight{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.heroRight p{margin:0}.key b{font-size:16px}.key{padding:0 14px 14px;gap:6px}.nse td:first-child,.nse th:first-child{min-width:124px;max-width:140px}.toolbar select,.choices select{max-width:100%}}
+@media(max-width:610px){.bar .spacer{flex-basis:100%;height:0}.bar{gap:5px 12px}.bar a:not(.brand),.bar small{font-size:12px}.bar small:last-child{margin-left:auto}.quote{gap:6px}.quote strong{font-size:26px}.key b{font-size:15px}.heroRight{font-size:12px}#hero{padding:16px 0}.research td:first-child{min-width:97px}.pin span{white-space:nowrap}}
+</style>
+<link rel="stylesheet" href="/motion.css">
+<header><div class="bar"><div class="brand"><svg width="27" height="28" viewBox="0 0 28 30"><path fill="#65dbbd" d="M0 27 12 3h5L5 27zm9 0 9-18 3 6-6 12zm10 0 4-8 4 8z"/></svg>Artha</div><small>Long-term valuation</small><div class="spacer"></div><a href="/company">Search any company</a><a href="/audit-view">Data explorer ↗</a><small>● Local only</small></div></header>
+<main><div id="hero"><div><div class="ticker">NSE · PERSISTENT.NS　/　INR</div><h1>Persistent Systems Limited</h1><div id="quote" class="quote"></div></div><div class="heroRight"><span class="stale">End-of-day snapshot</span><p>Collected 22 Dec 2026 · India</p></div></div>
+<nav></nav><div id="body">Loading research tables…</div><footer>Personal research · Snapshot dates vary by source. A dash indicates unavailable data. Analyst projections are third-party estimates. <a href="/audit-view">Inspect source coverage ↗</a></footer></main>
+<script src="/valuation.js"></script><script src="/nse.js"></script><script>
+const $=s=>document.querySelector(s), esc=v=>String(v??'—').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const pages=['Summary','Peers','Statistics','Financials','Analysis','Analysts','Holders','Historical data','Profile','Data checks','News','Benchmarks']
+let T,D,page=0,statementTab=0,unit=1,range=17
+const fmt=(x,n=3)=>Number(x).toLocaleString('en-IN',{maximumFractionDigits:n}), num=x=>Number(String(x).replaceAll(',',''))
+const link=(u,t)=>u?.startsWith('https://')?'<a href="'+esc(u)+'" target="_blank" rel="noreferrer">'+esc(t)+' ↗</a>':''
+const heading=(title,sub,extra='')=>'<div class="title"><div><h2>'+esc(title)+'</h2><p>'+esc(sub)+'</p></div>'+extra+'</div>'
+function table(x,keys=false){
+ return '<div class="scroll"><table><thead><tr>'+x.cols.map((c,i)=>'<th>'+(keys&&i?link(x.links[i-1],c):esc(c))+'</th>').join('')+'</tr></thead><tbody>'+x.rows.map(r=>'<tr class="'+(x.warn&&r.at(-1)!==0?'flag':'')+'">'+r.map((v,i)=>'<td class="'+(typeof v==='string'&&v.endsWith('%')?(v.startsWith('-')?'neg':v.startsWith('+')?'pos':''):'')+'">'+(typeof v==='number'?fmt(v,4):esc(v))+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'
+}
+function card(k){
+ let x=T[k];if(!x)return ''
+ let filing=['income','assets','cash','quarter'].includes(k)
+ if(filing)x={...x,date:'Consolidated · '+(unit===1?'₹ crore':'₹ million')+' · Select a column for its source',rows:x.rows.map(r=>r.map((v,i)=>i&&v!=null?v*unit:v))}
+ return '<article>'+heading(x.title,x.date,filing?'':link(x.source,'Source'))+table(x,filing)+(k==='prices'?'<div class="pad links">'+x.links.map((u,i)=>link(u,['Stock Analysis','Yahoo SG'][i])).join('')+'</div>':'')+'</article>'
+}
+const grid=(a,b,wide=false)=>'<div class="grid '+(wide?'wide':'')+'"><div>'+a+'</div><div>'+b+'</div></div>'
+const choices=arr=>'<div class="choices">'+arr.map((s,i)=>'<button class="'+(i===statementTab?'on':'')+'" onclick="statementTab='+i+';render()">'+s+'</button>').join('')+'</div>'
+function chart(){
+ let r=T.prices.rows.slice(0,range).reverse(),vals=r.map(x=>num(x[4])),hi=Math.max(...vals),lo=Math.min(...vals),max=Math.max(...r.map(x=>num(x[6]))),X=i=>20+i*582/(r.length-1),Y=v=>25+169*(hi-v)/(hi-lo||1),points=vals.map((v,i)=>X(i)+','+Y(v)).join(' '),change=(vals.at(-1)/vals[0]-1)*100,col=change<0?'#ba3d47':'#007e70'
+ return '<article>'+heading('Closing price','Through 21 Dec 2026 · NSE sessions','<select aria-label="Chart window" onchange="range=+this.value;render()">'+[5,10,17].map(n=>'<option value="'+n+'" '+(n===range?'selected':'')+'>'+n+' sessions</option>').join('')+'</select>')+
+ '<div class="chart"><div class="row"><b id="point"></b><span style="color:'+col+'">'+(change>0?'+':'')+fmt(change,2)+'% over window</span></div><svg viewBox="0 0 680 299" id="plot" role="img" aria-label="Daily closing price and traded volume"><defs><linearGradient id="fill" x2="0" y2="1"><stop stop-color="'+col+'" stop-opacity=".20"/><stop offset="1" stop-color="'+col+'" stop-opacity=".01"/></linearGradient></defs>'+
+ [0,1,2,3,4].map(i=>{let v=lo+(hi-lo)*i/4;return '<path d="M15 '+Y(v)+'h595" stroke="#dbe4ea" stroke-dasharray="4 4"/><text x="618" y="'+(4+Y(v))+'">'+fmt(v,1)+'</text>'}).join('')+
+ '<polygon fill="url(#fill)" points="20,207 '+points+' 602,207"/><polyline points="'+points+'" fill="none" stroke="'+col+'" stroke-width="3" stroke-linejoin="round"/>'+
+ r.map((v,i)=>'<rect x="'+(X(i)-8)+'" y="'+(266-48*num(v[6])/max)+'" width="16" height="'+48*num(v[6])/max+'" rx="2" fill="'+(num(v[4])<num(v[1])?'#e7a4ab':'#86c7bb')+'"/>'+([0,Math.floor(r.length/3),Math.floor(2*r.length/3),r.length-1].includes(i)?'<text x="'+(X(i)-15)+'" y="288">'+v[0].slice(0,-5)+'</text>':'')).join('')+
+ '<path id="guide" stroke="#8796a2" stroke-dasharray="4 4"/><circle id="dot" r="5" fill="'+col+'" stroke="white" stroke-width="2"/></svg><input id="scrub" aria-label="Select session" type="range" min="0" max="'+(r.length-1)+'" value="'+(r.length-1)+'"><div id="barinfo" class="muted"></div></div></article>'
+}
+function activate(){
+ if(!$('#plot'))return
+ let r=T.prices.rows.slice(0,range).reverse(),v=r.map(x=>num(x[4])),hi=Math.max(...v),lo=Math.min(...v)
+ function move(i){let row=r[i],x=20+582*i/(r.length-1)
+ $('#point').textContent='₹'+fmt(v[i],2)+' · '+row[0];$('#scrub').value=i
+ $('#barinfo').textContent='Open '+row[1]+'   ·   High '+row[2]+'   ·   Low '+row[3]+'   ·   Volume '+row[6]+'   ·   '+row[7]
+ $('#guide').setAttribute('d','M'+x+' 15V266');$('#dot').setAttribute('cx',x);$('#dot').setAttribute('cy',25+169*(hi-v[i])/(hi-lo||1))}
+ $('#plot').onpointermove=e=>{let b=$('#plot').getBoundingClientRect();move(Math.max(0,Math.min(r.length-1,Math.round(((e.clientX-b.x)/b.width*680-20)/582*(r.length-1)))))}
+ $('#scrub').oninput=e=>move(+e.target.value);move(r.length-1)
+}
+function targets(){
+ let [l,m,h,c]=T.targets.rows[0].map(Number)
+ return '<article>'+heading('Analyst price targets','12 months · 21 Dec 2026',link(T.targets.source,'Yahoo Finance'))+'<div class="key">'+['Low','Mean','High'].map((s,i)=>'<div><small>'+s+'</small><b>₹'+fmt([l,m,h][i])+'</b></div>').join('')+'</div><div class="pad"><div class="scale"><div class="pin" style="left:'+100*(c-l)/(h-l)+'%"><span>₹'+fmt(c)+'</span></div></div><p>Marker shows the closing price. The mean target is '+fmt(Math.abs(100*(m/c-1)),2)+'% '+(m<c?'below':'above')+' that close.</p></div></article>'
+}
+function financials(){
+ let ids=['income','assets','cash','quarter','inc','bal','cf']
+ return choices(['Income','Balance sheet','Cash flow','Quarterly','Yahoo income','Yahoo balance','Yahoo cash flow','NSE filing'])+
+ (statementTab===7?nseView():
+ '<div class="toolbar"><p>'+(statementTab<4?'Issuer figures · FY2024 uses the original report. Later comparisons differ.':'Yahoo snapshot · Vendor classifications and signs retained. TTM means trailing twelve months.')+'</p>'+(statementTab<4?'<select aria-label="Statement unit" onchange="unit=+this.value;render()"><option value="1">₹ crore</option><option value="10" '+(unit===10?'selected':'')+'>₹ million</option></select>':'')+'</div>'+card(ids[statementTab])+'<a href="#data-checks">Review the FY2024 discrepancies →</a>')
+}
+const slug=s=>s.toLowerCase().replaceAll(' ','-')
+function render(){
+ $('nav').innerHTML=[0,3,1,11,10,2,4,5,6,8,9,7].map(i=>'<button class="'+(i===page?'on':'')+'" onclick="location.hash=slug(pages['+i+'])">'+pages[i]+'</button>').join('')
+ let body=''
+ if(!T.quote&&![1,3,10,11].includes(page))body='<div class="notice">Saved provider extracts unavailable. Open Financials for issuer data or News for the event review.</div>'
+ else switch(page){
+ case 0:body=peerTable()+grid(card('quarter')+card('income'),'<article class="pad"><h2>News for valuation</h2><p>Review the latest selected events, including demand, earnings and funding risk.</p><a href="#news">Evaluate news and inspect sources</a></article>'+targets(),true);break
+ case 1:body=peerTable(true);break
+ case 2:body=card('val')+grid(card('ratios'),card('trading'));break
+ case 3:body=financials();break
+ case 4:body='<p style="margin-bottom:14px">Forecasts are separate from reported results. B = billion rupees. EPS is in rupees per share.</p>'+grid(card('eps')+card('trend')+card('growth'),card('sales')+card('revision')+card('surprise'));break
+ case 5:body=grid(card('votes')+card('surprise'),targets()+card('growth'),true);break
+ case 6:body=grid(card('own'),card('trading'),true);break
+ case 7:body=chart()+card('prices')+card('quote');break
+ case 8:body=grid(card('profile')+'<article class="pad"><h3>Investor resources</h3><p>'+link('https://www.persistent.com/investors/','Investor relations')+' · '+link(T.income.source,'FY2026 filing')+'</p></article>',peerTable());break
+ case 9:body='<div class="notice">FY2024 differs across report versions. The '+link('https://www.persistent.com/wp-content/uploads/2025/04/Consolidated-and-Standalone-Financial-Statements-FY2024-25.pdf#page=15','FY2025 comparative')+' supports Yahoo’s operating cash figure. No automatic substitution.</div><article>'+heading('Filing comparison',D.compare.filter(r=>r.at(-1)===0).length+' of '+D.compare.length+' match · ₹ crore · Yahoo minus issuer · D&A sign normalized','<a href="/audit-view">Full audit ↗</a>')+table({warn:true,cols:['Field','Year','Issuer','Yahoo','Difference'],rows:D.compare.slice().sort((a,b)=>Math.abs(b[4])-Math.abs(a[4]))})+'</article>';break
+ case 10:body=newsView();break
+ case 11:body=benchmarkView();break}
+ $('#body').innerHTML=body;activate()
+}
+function route(){page=Math.max(0,pages.findIndex(s=>slug(s)===location.hash.slice(1)));statementTab=0;render();$('nav .on').scrollIntoView({block:'nearest',inline:'nearest'})}
+fetch('/research').then(r=>r.json()).then(d=>{D=d;T=d.tables
+ if(T.quote){let c=num(T.prices.rows[0][4]),prev=num(T.quote.rows[0][1]);$('#quote').innerHTML='<strong>₹'+fmt(c)+'.00</strong><span class="chip">'+fmt(c-prev)+' ('+fmt(100*(c/prev-1),2)+'%)</span><small>21 Dec 2026 close · '+link(T.quote.source,'Yahoo Finance')+'</small>'}
+ window.onhashchange=route;route()}).catch(()=>$('#body').textContent='Unable to load the local dataset. Check the server and snapshot files.')
+</script><script src="/motion.js"></script></html>

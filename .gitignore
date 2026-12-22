@@ -1,0 +1,16 @@
+.env*
+.local/
+__pycache__/
+.ipynb_checkpoints/
+.pytest_cache/
+*.executed.ipynb
+.venv/
+.claude/
+
+# Kept on this computer only: other people's files, and files holding collected data
+*.pdf
+ImpliedROCROE.xlsx
+samples/
+test_workbook.json.gz
+05_STAGE2_VALIDATION.md
+06_PAST_TEST.csv
