@@ -1,0 +1,39 @@
+# Tests every change to main, then builds the demo and publishes it.
+name: Test and publish
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: site-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with: {python-version: '3.13', cache: pip}
+      - uses: actions/setup-node@v7
+        with: {node-version: 24}
+      - run: python -m pip install -r requirements.txt
+      - run: python -m pytest -q
+      - run: for f in capital comparables dcf parts peers residual summary valuation; do node tests/test_$f.js; done
+      - run: python -m demo.build
+      - uses: actions/upload-pages-artifact@v5
+        if: github.ref == 'refs/heads/main'
+        with: {path: site}
+  publish:
+    if: github.ref == 'refs/heads/main'
+    needs: test
+    runs-on: ubuntu-latest
+    permissions: {pages: write, id-token: write}
+    environment:
+      name: github-pages
+      url: ${{ steps.done.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@v5
+        id: done
