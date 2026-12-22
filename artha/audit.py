@@ -11,8 +11,8 @@ DATA, WEB, DOCS = ROOT/'data', ROOT/'web', ROOT/'docs'
 ISIN = 'INE262H01021'
 SYMBOL = 'PERSISTENT.NS'
 PRESS = 'https://www.persistent.com/media/press-releases/q4-fy26-results/'
-CACHE = ROOT/'.local'
-CACHE.mkdir(exist_ok=True)
+CACHE = Path(os.getenv('ARTHA_DATA') or ROOT/'.local')
+CACHE.mkdir(parents=True, exist_ok=True)
 TOKEN = 'UPSTOX_ANALYTICS_TOKEN'
 FIELDS = ['provider','dataset','symbol','isin','period_type','period_start','period_end',
           'metric','original_label','raw_value','unit','value','currency','basis',

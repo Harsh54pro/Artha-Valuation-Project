@@ -515,9 +515,9 @@ async function follow(){
   else{await read();render()}
  }
 }
-async function collect(){
+async function collect(again){
  message=''
- try{await send('/company/collect',{symbol});data=null;sector=null;job={running:true,text:'Starting'};render();await follow()}catch(e){message=e.message;job={};render()}
+ try{await send('/company/collect',{symbol,again:!!again});data=null;sector=null;job={running:true,text:'Starting'};render();await follow()}catch(e){message=e.message;job={};render()}
 }
 // The whole valuation as an Excel workbook, built by the server from the same stored data.
 async function workbook(){
@@ -557,7 +557,7 @@ document.addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b){$('#hits').innerHTML='';return}
  if(b.dataset.tab){tab=b.dataset.tab;message='';render()}
  else if(b.dataset.go)location.href='/company?symbol='+encodeURIComponent(b.dataset.go)
- else if(b.dataset.act==='collect')collect()
+ else if(b.dataset.act==='collect')collect(true)
  else if(b.dataset.act==='workbook')workbook()
  else if(b.dataset.act==='reset'){edits={};betaPick='';keep();render()}
  else if(b.dataset.act==='replan'){plan={};keep();render()}

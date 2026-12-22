@@ -1,0 +1,9 @@
+# Only what the site needs. Everything else, private files included, stays out of the image.
+*
+!requirements.txt
+!artha/**
+!web/**
+!data/*.csv
+!docs/01_DATA_SOURCES.md
+!deploy/start.py
+**/__pycache__

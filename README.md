@@ -55,6 +55,7 @@ It is more useful for seeing what a share price assumes than for choosing shares
 |---|---|
 | [`artha`](artha) | Python: collects the data, prepares the inputs and builds the Excel model |
 | [`web`](web) | The pages, and the valuation models in JavaScript |
+| [`deploy`](deploy) | [How to run it as a private site](deploy/README.md), behind a password |
 | [`demo`](demo) | The invented companies, and the script that builds the live demo |
 | [`tests`](tests) | Tests for all of it. They run on every change |
 | [`data`](data) | Figures typed in from published reports by Persistent Systems and Coforge |

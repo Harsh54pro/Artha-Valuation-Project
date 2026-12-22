@@ -6,7 +6,7 @@ Sources are the NSE company list, NSE filing indexes and files, and Yahoo Financ
 A source that fails is recorded and the rest continue. Nothing is filled in, and vendor and filed figures are never mixed."""
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import closing
-from datetime import date, datetime, timedelta
+from datetime import date, datetime, timedelta, timezone
 from math import log
 from threading import Lock, Thread
 from pathlib import Path
@@ -408,6 +408,13 @@ def collect(symbol, progress=lambda text: None):
     write(FOLDER/f'{symbol}.json', data)
     live.pop(symbol, None)
     return data
+
+
+def age(symbol):
+    """Seconds since this company was last collected, or None. A collection under way counts as new."""
+    if jobs.get(symbol, {}).get('running'): return 0
+    held = (load(symbol) or {}).get('collected')
+    return (datetime.now(timezone.utc)-datetime.fromisoformat(held)).total_seconds() if held else None
 
 
 def start(symbol):

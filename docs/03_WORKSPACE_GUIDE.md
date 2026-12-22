@@ -345,3 +345,12 @@ The Benchmarks view uses actual, paired fiscal dates for net margin, CFO/revenue
 - The demo is the company page as a plain website. demo/demo.js answers the page's requests from saved files, so web/company.js is used as it is. demo/build.py stops if the page changes in a way that would break it.
 - The demo holds only invented companies: electricals, software, cement and a bank. Hosting live data publicly would republish NSE and Yahoo figures, so it was not done.
 - Fixed: cards sliding in could widen the page for a moment on a phone.
+
+### Session 2026-12-23 · Ready to run as a private site
+
+- artha/hosted.py adds a password-protected mode for a hosting company, on only when ARTHA_SITE is set. On the owner's computer nothing changes. Steps are in deploy/README.md.
+- Hosted: every page but the login needs a signed cookie, eight wrong passwords in 15 minutes stop further tries, and only the company page is reachable. The older study, its import tools and .local are not. It will not start without a password of 14 characters or more.
+- Hosted: a collection under 12 hours old is used again (15 minutes after Refresh data), and at most 60 companies are collected in a day.
+- Fixed: Excel download failed on the full site after the move into folders, because one import inside serve.py was missed. test_hosted.py now downloads a file through the real server.
+- Measured: 386 MB of memory at most, with two companies and an Excel file. About 10 MB of storage for each company.
+- Cloud machines could collect everything: ITC, INFY and HAVELLS on three GitHub machines, 2026-12-23.
