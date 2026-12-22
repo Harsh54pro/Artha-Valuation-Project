@@ -337,4 +337,4 @@ The Benchmarks view uses actual, paired fiscal dates for net margin, CFO/revenue
 - Added README.md and docs/summary.png, a picture of the invented company.
 - Fixed: on a first run the company finished before Damodaran's averages had downloaded. Three methods were missing, the headline came from Comparables alone (ITC showed 725, not 356), and the page never updated. Now it says it is waiting, holds back the valuation tabs and the Excel button, and fills in when the averages arrive.
 - Checked in two fresh copies with only the packages in requirements.txt: first start, a full ITC collection, the Excel download and all tests.
-- No licence has been chosen yet. That is the owner's decision.
+- Licence: MIT, chosen by the owner. It covers the code and writing, not collected data.

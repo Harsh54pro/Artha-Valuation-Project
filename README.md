@@ -71,3 +71,7 @@ The page's own calculations are tested with Node, one file at a time, for exampl
 | [00_START_HERE_AGENT_HANDOFF.md](00_START_HERE_AGENT_HANDOFF.md) | Working notes for whoever continues the project, person or AI |
 
 The working notes mention a few files that are not published, because they hold collected data or other people's work.
+
+## Licence
+
+[MIT](LICENSE). It covers this project's code and writing. It does not cover data you collect with it, which stays under each source's own terms.
