@@ -350,3 +350,9 @@ The Benchmarks view uses actual, paired fiscal dates for net margin, CFO/revenue
 
 - Decision: the full site runs only on the reader's own computer, from a copy of the repository. A paid host and sharing from the owner's computer were both built, then removed at the owner's request. They are in the git history (1e9d3c7 and 0c773e0).
 - Fixed: Excel download failed on the full site after the move into folders, because one import inside serve.py was missed. tests/test_serve.py now downloads a file through the real server.
+
+### Session 2026-12-23 · A real company in the demo
+
+- Decision by the owner: the demo shows one real company, so visitors see what the full version is like. The full site stays local only.
+- demo/ITC.json is a dated copy, written by `python -m demo.real ITC` from what this computer has collected. It is the only collected data in the repository.
+- It gives the same valuation as the full copy of that date (₹356 a share). Left out, with no effect on the valuation: news, Yahoo's statements, price targets, volumes, older prices, and announcements about people. Without the analyst forecasts it would be ₹368, so those are kept.

@@ -1,8 +1,8 @@
-// Stands in for the server on the public demo. The page asks the same questions as on a computer, and the answers come from saved files of invented companies.
+// Stands in for the server on the public demo. The page asks the same questions as on a computer, and the answers come from saved files: one real company and four invented ones.
 (()=>{
  const real=window.fetch.bind(window),file=n=>real('data/'+n).then(r=>{if(!r.ok)throw Error();return r}),list=file('companies.json').then(r=>r.json())
  const say=(d,status=200,headers={})=>new Response(d instanceof Blob?d:JSON.stringify(d),{status,headers}),no=t=>say({error:t},400)
- const ONLY='The demo has only its own invented companies. Run Artha on your computer for real ones.'
+ const ONLY='The demo has only ITC and four invented companies. Run Artha on your computer for any other NSE company.'
  let ready=0
  window.fetch=async(url,o={})=>{
   if(!String(url).startsWith('/company/'))return real(url,o)
@@ -25,9 +25,9 @@
   if(new URLSearchParams(location.search).get('symbol'))return
   const all=await list,top=document.querySelector('#body .top');if(!top)return
   top.querySelector('h1').textContent='Value a company four ways'
-  top.querySelector('p').textContent='Pick an invented company. Change any assumption and watch all four valuations move.'
+  top.querySelector('p').textContent='Start with ITC, a real company, or pick an invented one. Change any assumption and watch all four valuations move.'
   const box=document.createElement('div');box.className='picks'
-  for(const c of all){const b=document.createElement('button'),s=document.createElement('small');b.dataset.go=c.symbol;b.textContent=c.name.replace(' Limited','');s.textContent=c.industry;b.append(s);box.append(b)}
+  for(const c of all){const b=document.createElement('button'),s=document.createElement('small');b.dataset.go=c.symbol;b.textContent=c.name.replace(' Limited','');s.textContent=c.real?'Real company · '+c.industry:'Invented · '+c.industry;if(c.real)b.className='primary';b.append(s);box.append(b)}
   top.after(box)
  })
 })()

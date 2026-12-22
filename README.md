@@ -19,12 +19,13 @@ I am building it alongside my CFA studies. It is a learning project, **not inves
 
 | | [Live demo](https://harsh54pro.github.io/Artha-Valuation-Project/) | On your computer |
 |---|---|---|
-| Companies | Four invented ones | Any on NSE |
+| Companies | ITC, plus four invented ones | Any on NSE |
 | Valuations and assumptions | All of them | All of them |
 | Excel model | Starting figures only | Includes your changes |
-| Filings, prices and news | Invented | Collected live |
+| Filings and prices | A saved copy of 22 December 2026 | Collected live |
+| News and Yahoo's statements | Left out | Collected live |
 
-The demo uses invented companies because the real data belongs to NSE, Yahoo Finance and others, and their terms limit republishing it.
+ITC is in the demo to show what a real company looks like. Its valuation is the same as in the full version on that date. Only the figures the valuation needs are included, because the data belongs to NSE, Yahoo Finance and others, and their terms limit republishing it.
 
 ## Run it with real companies
 
@@ -55,7 +56,7 @@ It is more useful for seeing what a share price assumes than for choosing shares
 |---|---|
 | [`artha`](artha) | Python: collects the data, prepares the inputs and builds the Excel model |
 | [`web`](web) | The pages, and the valuation models in JavaScript |
-| [`demo`](demo) | The invented companies, and the script that builds the live demo |
+| [`demo`](demo) | The saved copy of ITC, the invented companies, and the script that builds the live demo |
 | [`tests`](tests) | Tests for all of it. They run on every change |
 | [`data`](data) | Figures typed in from published reports by Persistent Systems and Coforge |
 | [`docs`](docs) | [What each figure means](docs/DATA_DICTIONARY.md), [the valuation methods](docs/04_VALUATION_METHODS_AND_DATA.md) and working notes |
@@ -64,4 +65,4 @@ To run the tests: `python -m pytest -q`, and with Node.js, for example, `node te
 
 ## Data and licence
 
-The code and writing are under the [MIT licence](LICENSE). It does not cover data you collect with it. That comes from NSE, Yahoo Finance (through [yfinance](https://github.com/ranaroussi/yfinance)), the Reserve Bank of India, news feeds and [Aswath Damodaran](https://pages.stern.nyu.edu/~adamodar/), each with its own terms. This project is not connected with any of them.
+The code and writing are under the [MIT licence](LICENSE). It does not cover data you collect with it, or the saved figures in `demo/ITC.json`. Those come from NSE, Yahoo Finance (through [yfinance](https://github.com/ranaroussi/yfinance)), the Reserve Bank of India, news feeds and [Aswath Damodaran](https://pages.stern.nyu.edu/~adamodar/), each with its own terms. This project is not connected with any of them.
